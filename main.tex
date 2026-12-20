@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Monge solutions for the determinant on the ball in every dimension}}
+\title{Monge solutions for the determinant\\on the ball in every dimension}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For every $d\ge 2$ we prove that the maximum of the expected signed
+determinant of $d$ uniformly distributed points in the unit ball of
+$\R^d$ is attained when all points are Borel functions of the first.
+This answers a question of Carlier and Nazaret, including the case
+of odd dimension. The main result on the sphere is a density theorem.
+Among probability laws on positively oriented orthonormal frames
+with each column uniform on the sphere, the laws for which the first
+column determines the whole frame form a dense $G_\delta$.
+The proof uses oscillation in the first column to concentrate a law
+near a graph. A uniform bound for correcting the other marginals
+comes from compactness of the square of the equatorial averaging operator.
+\end{abstract}
+
+\section{The problem and its reduction to frames}
+
+Write $B$ for the closed unit ball in $\R^d$, $\mu$ for normalized Lebesgue
+measure on $B$, and $\Pi_d(\mu)$ for the Borel probability measures on
+$B^d$ with every marginal equal to $\mu$. We use the determinant of
+the matrix with the indicated columns. Carlier and Nazaret
+\cite[Section~6, p.~693]{CN} asked whether the maximum of
+\[
+ \int_{B^d}\det(x_1,\ldots,x_d)\,d\gamma(x_1,\ldots,x_d),
+ \qquad \gamma\in\Pi_d(\mu),
+\]
+can be attained by a Monge plan, namely
+$(\id,T_2,\ldots,T_d)_\#\mu$ for measurable maps $T_i:B\to B$.
+Their paper gives a four-dimensional construction. Di Marino,
+Gerolin and Nenna \cite[p.~27]{DGN} singled out odd numbers of
+marginals as an open case.
+
+\begin{theorem}\label{ball}
+For every integer $d\ge 2$ there are Borel maps $T_2,\ldots,T_d:B\to B$
+preserving $\mu$ such that, for $\mu$-almost every $x\ne 0$,
+\[
+ |x|^{-1}\big(x,T_2(x),\ldots,T_d(x)\big)\in\SO(d).
+\]
+Their Monge plan attains the maximum above, which is $1/2$.
+\end{theorem}
+
+Here concentration on a graph means that the graph has full measure.
+We impose no condition on the topological support. The positive
+orientation in Theorem~\ref{ball} matters for the signed determinant.
+Orthogonality, equal lengths and preservation of measure, as listed
+in \cite[(33)]{CN}, survive a change of sign of one output column,
+which reverses the determinant.
+
+Let $S=S^{d-1}$, let $\sigma$ be uniform probability on $S$, and let
+$G=\SO(d)$ with Haar probability $m$. Write $p_i(g)=ge_i$ for the
+$i$th column. Endow
+\[
+ \cP=\{\nu\text{ a Borel probability on }G:
+             (p_i)_\#\nu=\sigma\text{ for all }1\le i\le d\}
+\]
+with the weak topology. A law $\nu\in\cP$ is a \emph{graph over the
+first column} if some Borel $s:S\to G$ satisfies $s(p_1(g))=g$
+for $\nu$-almost every $g$. Then $s_\#\sigma=\nu$ and
+$p_1(s(x))=x$ for $\sigma$-almost every $x$.
+
+\begin{theorem}\label{frames}
+For every $d\ge 2$, the graphs over the first column form a dense
+$G_\delta$ in $\cP$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{ball} from Theorem~\ref{frames}]
+By rotation invariance, $(p_i)_\#m=\sigma$ for every $i$. Thus
+$m\in\cP$ and Theorem~\ref{frames} gives a graph law with map $s$.
+Put
+\[
+ T_i(0)=0,\qquad T_i(ru)=r p_i(s(u))\quad (0<r\le1,\ u\in S),\quad 2\le i\le d.
+\]
+These maps are Borel by continuity of the polar coordinates away
+from the origin. The law $\mu$ is the product of
+the radius law $d\,r^{d-1}\,\mathrm{d}r$ on $[0,1]$ and $\sigma$ on $S$,
+pushed forward by $(r,u)\mapsto ru$. Each $p_i\circ s$ preserves
+$\sigma$, so each $T_i$ preserves $\mu$. Almost surely the matrix
+in the theorem is $s(u)$, giving determinant $r^d$ before normalization.
+For any tuple, Hadamard's inequality and the arithmetic--geometric
+mean inequality give
+\[
+ \det(x_1,\ldots,x_d)\le |\det(x_1,\ldots,x_d)|
+ \le \prod_{i=1}^d |x_i|\le \frac1d\sum_{i=1}^d |x_i|^d .
+\]
+The last expression has integral $d\int_0^1 r^{2d-1}\,\mathrm{d}r=1/2$
+under every $\gamma\in\Pi_d(\mu)$. The graph attains equality.
+\end{proof}
+
+The same maps also maximize the absolute determinant and satisfy
+\cite[(33)]{CN}. In particular $T_2$ answers the separate question in
+\cite[p.~693]{CN} about a single norm-preserving, measure-preserving
+map orthogonal to its input in dimension three.
+If desired, the frame identity can hold at every nonzero input.
+Where $p_1(s(u))\ne u$, use instead the reflection in
+$(e_1-u)^\perp$ composed on the right with the reflection in
+$e_2^\perp$, taking the identity at $u=e_1$. This Borel modification
+on a null set sends $e_1$ to $u$ and has positive determinant.
+
+For $d=2$ the first column already determines the frame continuously.
+Assume henceforth that $d\ge 3$. The rest of the paper proves
+Theorem~\ref{frames}. We will approximate a strictly positive density
+by laws under which one can predict the frame from the first column
+with arbitrarily small mean square error. To keep the column laws
+exact throughout this approximation we first prove two estimates.
+
+\section{Correcting the column laws}
+
+For $h\in C(G)$ let $M_i h$ be its average over frames with $i$th
+column prescribed. More precisely, for $H_i=\{k\in G:ke_i=e_i\}$
+with Haar probability $dk$, set
+\[
+ (M_i h)(R e_i)=\int_{H_i} h(Rk)\,dk,\qquad R\in G.
+\]
+The right hand side is continuous and constant on the cosets $R H_i$ of
+$H_i$, hence defines a continuous function on $S$ by compactness.
+Integrating in $R$ against $m$ and using right invariance gives
+\begin{equation}\label{avg}
+ \int_S f\, M_i h\,d\sigma=\int_G (f\circ p_i)h\,dm
+ \qquad (f\in C(S)).
+\end{equation}
+In particular $M_i h$ is the density of $(p_i)_\#(h\,m)$ relative to
+$\sigma$. We use real functions unless otherwise indicated.
+
+Write $Y=C(S)^d$ with the maximum of the uniform norms and use
+the inner product $\ip{a}{b}=\sum_i\int_S a_i b_i\,d\sigma$.
+Define
+\[
+ M h=(M_i h)_{i=1}^d,\qquad
+ Aa=\sum_{i=1}^d a_i\circ p_i,\qquad D=MA:Y\to Y .
+\]
+By \eqref{avg}, $\ip{a}{Db}=\int_G (Aa)(Ab)\,dm$.
+In particular $D$ is symmetric and every $Mh$ is orthogonal to
+$\ker D$, since $Da=0$ implies $Aa=0$ in $L^2(m)$ and
+$\ip{a}{Mh}=\int_G(Aa)h\,dm$.
+
+\begin{lemma}\label{correction}
+There is a constant $C_d<\infty$ such that for every $h\in C(G)$
+there is a $q\in C(G)$ with
+\[
+ Mq=Mh,\qquad \norm{q}_\infty\le C_d\norm{Mh}_Y .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Ff(y)$ be the uniform average of $f$ on $S\cap y^\perp$.
+For $i\ne j$, $M_i(f\circ p_j)=Ff$, since $H_i$ acts transitively
+on $S\cap e_i^\perp$. Thus $D=I+K$ where
+$(Ka)_i=\sum_{j\ne i}Fa_j$.
+
+\smallskip
+\noindent\emph{Compactness.}
+The operator $F^2$ has the formula
+\begin{equation}\label{square}
+ F^2f(y)=\int_S f(z)\frac{c_d}{\sqrt{1-(y\cdot z)^2}}\,d\sigma(z)
+\end{equation}
+for a positive normalizing constant $c_d$. Indeed, first take $x$
+uniform on $S\cap y^\perp$ and then $z$ uniform on $S\cap x^\perp$.
+Given $x$, the coordinate $y\cdot z$ has the first-coordinate law
+on the unit sphere in $\R^{d-1}$ since $y\in x^\perp$. On the unit
+sphere in $\R^k$, $k\ge2$, this law has density proportional to
+$(1-t^2)^{(k-3)/2}$ on $(-1,1)$, by the substitution $t=\cos\theta$
+in the area element $(\sin\theta)^{k-2}\,d\theta$ after integration
+over the other angles. Taking the ratio for $k=d-1$ and $k=d$
+gives the kernel in \eqref{square}. Both laws of $z$ being compared
+are invariant under rotations fixing $y$, so comparison of this
+single coordinate suffices by averaging over those rotations.
+Truncating the kernel from above gives continuous kernels, with
+the same truncation error in $L^1(d\sigma(z))$ for every $y$.
+That error tends to zero, including when $d=3$. Thus $F^2$ is an
+operator norm limit of compact operators on $C(S)$, by
+Arzel\`a--Ascoli. It follows that $K^2$ is compact on $Y$.
+
+\smallskip
+\noindent\emph{Lower bound on the orthogonal complement.}
+Let $E$ be the subspace of $Y$ orthogonal to $\ker D$ for our
+inner product. It is closed in the uniform norm, and symmetry gives
+$D(Y)\subset E$. In particular $D$ and $K=D-I$ preserve $E$.
+We claim
+\begin{equation}\label{bound}
+ \norm{a}_Y\le L_d\norm{Da}_Y\qquad(a\in E)
+\end{equation}
+for some $L_d<\infty$. Otherwise take $a_n\in E$ of norm one with
+$Da_n\to0$. Then $a_n-K^2a_n=(I-K)Da_n\to0$. Compactness gives a
+subsequence converging in $Y$ to a unit vector in $E\cap\ker D$,
+a contradiction.
+
+\smallskip
+\noindent\emph{Surjectivity on $E$.}
+We include the short compactness argument. Let $E_n=D^n(E)$
+for $n\ge0$. Each $E_n$ is closed by \eqref{bound}, since $D^n$
+is bounded below on the Banach space $E$. If $D(E)\ne E$, then
+$E_{n+1}$ is a proper subspace of $E_n$ for every $n$, by
+injectivity of $D$ on $E$. Take a unit vector $a_n\in E_n$ at
+distance at least $1/2$ from $E_{n+1}$ in the norm of $Y$.
+Indeed, from any vector in $E_n\setminus E_{n+1}$ subtract a vector
+in $E_{n+1}$ within twice the distance to this subspace and
+normalize the difference. Since $K$ preserves every $E_n$, we have
+\[
+ a_n-K^2a_n=(I-K)Da_n\in E_{n+1},
+ \qquad K^2a_j\in E_{n+1}\quad(j>n).
+\]
+Thus $\norm{K^2a_n-K^2a_j}_Y\ge1/2$ for $j>n$, contradicting
+compactness. This proves $D(E)=E$. Since $Mh\in E$, choose
+$a\in E$ with $Da=Mh$. Then $q=Aa$ works by \eqref{bound}, with
+$C_d=dL_d$.
+\end{proof}
+
+\section{Oscillation on the other column fibers}
+
+Let $\T=\R/\mathbb Z$ with probability measure $dt$. For $x\in S$
+put $t_n(x)=n(x\cdot e_1)\pmod 1$. This phase can be constant on
+an equator. To obtain uniform averaging we suppress its contribution
+near the equator on which it is constant.
+
+\begin{lemma}\label{oscillation}
+Suppose $\chi:S\to[0,1]$ is continuous and vanishes when
+$x\cdot e_1=0$. Write $\lambda=\chi\circ p_1$. Given $U\in C(G\times\T)$, define
+\[
+ U_n(g)=U\big(g,t_n(p_1(g))\big),\qquad
+ \overline U(g)=\int_\T U(g,t)\,dt .
+\]
+Then for each $i\ge2$,
+\[
+ \norm{M_i(\lambda U_n)-M_i(\lambda\overline U)}_\infty
+ \longrightarrow0.
+\]
+In particular $\int_G\lambda U_n\,dm\to\int_G\lambda\overline U\,dm$.
+\end{lemma}
+
+\begin{proof}
+Finite sums of functions $h(g)\exp(2\pi\mathrm{i}\ell t)$ with $h$
+continuous and $\ell\in\mathbb Z$ are uniformly dense by
+Stone--Weierstrass. The zero mode is exact, so for $\ell\ne0$ it
+suffices to prove that
+\begin{equation}\label{fourier}
+ \int_{H_i} \lambda(Rk) h(Rk)
+    \exp\big(2\pi\mathrm{i}\ell n(e_1\cdot Rke_1)\big)\,dk
+ \longrightarrow 0
+\end{equation}
+uniformly for $R\in G$. By compactness of $G$ it suffices to prove
+this along all sequences $n_j\to\infty$, $R_j\to R$.
+
+Let $a_j,a$ be the orthogonal projections of $R_j^{\mathsf T}e_1$
+and $R^{\mathsf T}e_1$ onto $e_i^\perp$. Since $i\ne1$,
+$e_1\cdot R_jke_1=a_j\cdot ke_1$. If $a=0$ then
+$\lambda(Rk)=0$ for all $k\in H_i$, so $\lambda(R_jk)\to0$
+uniformly. Suppose now $a\ne0$ and set $v=a/|a|$. For large $j$,
+take $Q_j\in H_i$ sending $v$ to $a_j/|a_j|$ with $Q_j\to I$.
+One can rotate through the smaller angle in the plane of these
+two vectors, using the identity when they coincide. Replacing $k$
+by $Q_jk$ in \eqref{fourier} preserves Haar measure, and the
+amplitude converges uniformly to $\lambda(Rk)h(Rk)$. The new
+exponential is
+\[
+ \exp\big(2\pi\mathrm{i}\ell n_j |a_j|(v\cdot ke_1)\big).
+\]
+Under $dk$, $ke_1$ is uniform on the unit sphere in $e_i^\perp$,
+so $v\cdot ke_1$ has a Lebesgue density on $[-1,1]$ by the
+coordinate formula in the proof of Lemma~\ref{correction}.
+The pushforward under this coordinate of $\lambda(Rk)h(Rk)\,dk$
+also has an $L^1$ density, by domination. Since $n_j|a_j|\to\infty$,
+the Riemann--Lebesgue lemma gives \eqref{fourier}. Integrating
+the result for $i=2$ and using \eqref{avg} proves the last assertion.
+\end{proof}
+
+\section{Concentrating a law near a graph}
+
+Use the Frobenius norm $|\cdot|$ on $\R^{d\times d}$, so
+$|g|=\sqrt d$ for every $g\in G$. For $\eps>0$ set
+\[
+ \mathcal U_\eps=
+ \left\{\nu\in\cP:
+  \inf_{c\in C(S,\R^{d\times d})}
+  \int_G |g-c(p_1(g))|^2\,d\nu(g)<\eps\right\}.
+\]
+The test function $c$ need not take values in $G$. Each $\mathcal U_\eps$
+is open in $\cP$ by testing the weak topology against the continuous
+integrand for a fixed $c$.
+
+\begin{lemma}\label{density}
+For every $\eps>0$, $\mathcal U_\eps$ is dense in $\cP$.
+\end{lemma}
+
+\begin{proof}
+It suffices to approximate $\rho\,m\in\cP$ with $\rho$ continuous
+and strictly positive. Indeed, given $\nu\in\cP$, take $g$ with
+law $\nu$ and independently a rotation $R$ with a continuous
+probability density $u$ supported in a small neighborhood of the
+identity. The law of $Rg$ belongs to $\cP$ since each column law is
+rotation invariant. Its density $z\mapsto\int_G u(zg^{-1})\,d\nu(g)$
+is continuous. Shrinking the neighborhood gives weak convergence to
+$\nu$, and mixing in a vanishing fraction of $m$ ensures strict
+positivity.
+
+Fix such a $\rho$, so $M_i\rho=1$ everywhere by continuity and full
+support of $\sigma$. We first use an auxiliary uniform variable
+$t\in\T$ to split $\rho$ into densities. We then replace $t$ by a
+function of the first column.
+
+\smallskip
+\noindent\emph{Splitting the density.}
+Choose $r>0$ with $r^2<\eps/4$. Take a continuous nonnegative
+partition of unity $\alpha_1,\ldots,\alpha_J$ on $G$ subordinate
+to finitely many balls of radius $r$ with centers $g_j\in G$.
+Define the continuous weights and partial sums
+\[
+ w_j=M_1(\rho\alpha_j),\qquad s_0=0,\qquad
+ s_j=\sum_{k=1}^j w_k,\qquad s_J=1 .
+\]
+For each $x\in S$ use the intervals $[s_{j-1}(x),s_j(x)]$
+of lengths $w_j(x)$ on the circle. To smooth their endpoints,
+choose $0<\delta<1/2$ with $8dJ\delta<\eps/4$ and a continuous
+nonnegative probability density $\kappa$ supported within distance
+$\delta$ of $0$ on $\T$. Set
+\[
+ \beta_j(x,t)=\int_0^1
+ \kappa\big(t-s_{j-1}(x)-u w_j(x)\big)\,du .
+\]
+This formula stays continuous even at $w_j=0$. It gives
+\[
+ \int_\T \beta_j(x,t)\,dt=1,\qquad
+ w_j(x)\beta_j(x,t)=\int_{s_{j-1}(x)}^{s_j(x)}\kappa(t-v)\,dv,
+\]
+so $\sum_j w_j(x)\beta_j(x,t)=1$.
+Define a continuous density and a continuous matrix-valued function by
+\begin{align*}
+ H(g,t)&=\rho(g)\sum_j\alpha_j(g)\beta_j(p_1(g),t),\\
+ c(x,t)&=\sum_j w_j(x)\beta_j(x,t)g_j .
+\end{align*}
+For fixed $t$, averaging $H(\cdot,t)$ over $p_1=x$ gives
+$\sum_j w_j(x)\beta_j(x,t)=1$. Also $\int_\T H(g,t)\,dt=\rho(g)$
+and $|c(x,t)|\le\sqrt d$.
+
+Fix $x$. Outside the $\delta$-neighborhoods of the $J$ endpoints
+on $\T$, only the interval containing $t$ can contribute. For its
+index $j$ we have $c(x,t)=g_j$, and if $p_1(g)=x$ and $H(g,t)>0$
+then $\alpha_j(g)>0$, so $|g-g_j|<r$. The exceptional set of $t$
+has length at most $2J\delta$, and everywhere $|g-c(x,t)|^2\le4d$.
+Using that $M_1H(\cdot,t)=1$ for each $t$, first averaging over
+$p_1=x$ and then over $t$ and $x$, we obtain
+\begin{equation}\label{small}
+ \int_\T\int_G |g-c(p_1(g),t)|^2H(g,t)\,dm(g)\,dt
+ \le r^2+8dJ\delta<\eps/2 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Replacing the auxiliary variable.}
+Choose $\chi$ as in Lemma~\ref{oscillation} so that
+\begin{equation}\label{cutoff}
+ \max_S\chi<1,\qquad 4d\int_S(1-\chi)\,d\sigma<\eps/4.
+\end{equation}
+For example $\chi(x)=\min\{1-1/L,L|x\cdot e_1|\}$ works for large
+integers $L$ by dominated convergence, as the equator is null.
+Set $\lambda=\chi\circ p_1$ and define
+\[
+ H_n(g)=H(g,t_n(p_1(g))),\qquad c_n(x)=c(x,t_n(x)),
+\]
+\[
+ h_n(g)=(1-\lambda(g))\rho(g)+\lambda(g)H_n(g).
+\]
+We have $h_n\ge (1-\max_S\chi)\min_G\rho>0$, uniformly in $n$.
+Also $M_1h_n=1$, because $\lambda$ and $t_n\circ p_1$ are fixed
+on each fiber of $p_1$. For $i\ge2$ Lemma~\ref{oscillation} applied
+to $H$ gives $M_i(\lambda H_n)\to M_i(\lambda\rho)$ uniformly.
+Hence
+\[
+ \norm{M(h_n-\rho)}_Y\longrightarrow0,\qquad
+ h_n\,m\longrightarrow\rho\,m\ \text{weakly},
+\]
+where weak convergence follows by using the integral assertion of
+that lemma on $f(g)H(g,t)$ for each $f\in C(G)$.
+
+Apply the same integral assertion to
+$U(g,t)=|g-c(p_1(g),t)|^2H(g,t)$. Since $0\le\lambda\le1$,
+\eqref{small} gives
+\[
+ \lim_{n\to\infty}\int_G |g-c_n(p_1(g))|^2\lambda(g)H_n(g)\,dm(g)
+ =\int_G\lambda\overline U\,dm<\eps/2 .
+\]
+The part of the error coming from $(1-\lambda)\rho$ is at most
+$4d\int_S(1-\chi)\,d\sigma<\eps/4$ by $M_1\rho=1$ and \eqref{cutoff}.
+
+\smallskip
+\noindent\emph{Restoring exact marginals.}
+By Lemma~\ref{correction} there exist $q_n\in C(G)$ with
+$Mq_n=M(h_n-\rho)$ and $\norm{q_n}_\infty\to0$.
+For large $n$, $(h_n-q_n)m$ is positive and has every marginal
+equal to $\sigma$, hence is a probability in $\cP$. It converges
+weakly to $\rho\,m$. The correction changes the mean square error
+for $c_n$ by at most $4d\norm{q_n}_\infty$, so the corrected laws
+belong to $\mathcal U_\eps$ for all sufficiently large $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frames}]
+The space $\cP$ is a nonempty closed subset of the compact metrizable
+space of probabilities on $G$ with the weak topology. By
+Lemma~\ref{density} and the Baire category theorem,
+$\bigcap_{k\ge1}\mathcal U_{2^{-k}}$ is a dense $G_\delta$ in $\cP$.
+For a law $\nu$ in this intersection choose continuous functions
+$c_k$ with errors less than $2^{-k}$. Then
+\[
+ \int_G\sum_{k\ge1}|g-c_k(p_1(g))|^2\,d\nu(g)<\infty .
+\]
+Thus $c_k(p_1(g))\to g$ for $\nu$-almost every $g$. Define $s(x)$
+to be the limit of $c_k(x)$ when this limit exists and lies in $G$,
+and the identity matrix otherwise. This is Borel by the Cauchy
+criterion and closedness of $G$. Hence $\nu$ is a graph over the
+first column. Conversely, for a graph law, approximate its Borel
+map $s$ in $L^2(\sigma)$ by continuous matrix-valued maps, possible
+by regularity of $\sigma$ and density of continuous functions.
+Since $(p_1)_\#\nu=\sigma$, the law belongs to every
+$\mathcal U_{2^{-k}}$.
+\end{proof}
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proof and drafted the
+manuscript. No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CN} G. Carlier and B. Nazaret,
+\emph{Optimal transportation for the determinant},
+ESAIM Control Optim. Calc. Var. \textbf{14} (2008), 678--698.
+\href{https://doi.org/10.1051/cocv:2008006}{doi:10.1051/cocv:2008006}.
+\bibitem{DGN} S. Di Marino, A. Gerolin and L. Nenna,
+\emph{Optimal transportation theory with repulsive costs},
+\href{https://arxiv.org/abs/1506.04565v2}{arXiv:1506.04565v2} (2015).
+\end{thebibliography}
+\end{document}
